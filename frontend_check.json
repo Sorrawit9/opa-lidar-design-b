@@ -1,0 +1,56 @@
+{
+ "levels_W": {
+  "LO_at_PD": 0.0009976311574844401,
+  "internal_reflection_at_PD": 5.3601728988168156e-06,
+  "signals": {
+   "0.2 m rho 0.5": 5.7831373598137185e-12,
+   "1.0 m rho 0.1": 4.626509887850976e-14,
+   "1.8 m rho 0.1": 1.4279351505712887e-14,
+   "4.0 m rho 0.5": 1.44578433995343e-14
+  }
+ },
+ "reflection_beat_Hz": 434.7826086956522,
+ "dynamic_range_db": 26.074550232146684,
+ "shot_noise_nA_rms_5MHz": 39.97755763287789,
+ "chirp": {
+  "slope_Hz_per_s": 8695652173913.043,
+  "bin_Hz": 8695.652173913044,
+  "beat": [
+   {
+    "R": 0.2,
+    "f_beat_kHz": 11.594202898550726,
+    "max_slope_nonlinearity": 0.75
+   },
+   {
+    "R": 2.0,
+    "f_beat_kHz": 115.94202898550725,
+    "max_slope_nonlinearity": 0.075
+   },
+   {
+    "R": 6.0,
+    "f_beat_kHz": 347.82608695652175,
+    "max_slope_nonlinearity": 0.025
+   },
+   {
+    "R": 20.0,
+    "f_beat_kHz": 1159.4202898550725,
+    "max_slope_nonlinearity": 0.0075
+   }
+  ],
+  "coherence_time_ns_at_2MHz": 159.15494309189535
+ },
+ "schedule": {
+  "step_nm": 0.6622516556291391,
+  "step_deg": 0.1,
+  "steps_per_frame": 84,
+  "time_per_lateral_sweep_ms": 5.365,
+  "frame_s": {
+   "fast laser (SG-DBR / VCSEL, < 10 us)": 0.45149999999999996,
+   "ITLA fine-tune (~1 ms)": 0.53466,
+   "ITLA channel change (~20 ms)": 2.1306599999999998
+  },
+  "looks_per_output_point": 4,
+  "look_span_deg": 0.30000000000000004,
+  "look_spacing_nm": 0.6622516556291391
+ }
+}

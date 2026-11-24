@@ -1,0 +1,24 @@
+{
+ "grid": [
+  126,
+  93,
+  9
+ ],
+ "mean_rise_K_per_W": 5.308447848768301,
+ "P_avg_W": 1.0446522399629714,
+ "steady_self_rad_at_Ppi": 0.23745322494373527,
+ "scan_first_look": {
+  "eff_mean": 0.994983112036145,
+  "eff_min": 0.939647056093949,
+  "point_err_rms_deg": 0.045560861272858466,
+  "point_err_max_deg": 0.16879600408607873,
+  "resid_ptp_rad_mean": 0.1025170283605205
+ },
+ "scan_mid": {
+  "eff_mean": 0.9965439787713859,
+  "eff_min": 0.958135359164007,
+  "point_err_rms_deg": 0.03852879095021127,
+  "point_err_max_deg": 0.14210278710133836
+ },
+ "schedule": "sliding"
+}

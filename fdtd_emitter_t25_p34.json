@@ -1,0 +1,35 @@
+{
+ "tag": "t25_p34",
+ "grid_nm": 20,
+ "substrate": true,
+ "tooth_nm_per_side": 25,
+ "period_nm": 680,
+ "nperiods": 12,
+ "grating_len_um": 8.16,
+ "steps": 7868,
+ "run_s": 894.3819580078125,
+ "neff_src": 2.4506800174713135,
+ "steady_check": {
+  "f_in": -0.0025308332874654418,
+  "f_out": 0.008524220679283327,
+  "f_top": -0.0013777436764950397,
+  "f_bot": -0.0019316274504006517,
+  "f_ym": -0.007294808759232993,
+  "f_yp": -0.008107825244102237,
+  "f_back": 0.7282363080180405
+ },
+ "T_through": 0.9326445543185398,
+ "up_frac_of_input": 0.022111288131315503,
+ "down_frac_of_input": 0.024058830848860173,
+ "up_share_of_emitted": 0.32827766051589913,
+ "alpha_dB_per_um": 0.03711255056286276,
+ "L90_um": 269.45062649524965,
+ "theta_deg_air": 7.679340127172597,
+ "theta_phase_vs_lambda": {
+  "1550": 7.753234322005839
+ },
+ "period_cells": 34,
+ "pulse": false,
+ "side_frac_of_input": 0.028474530066734418,
+ "back_frac_of_input": 0.003492566423969617
+}

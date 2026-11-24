@@ -1,0 +1,108 @@
+{
+ "0.24": {
+  "span_deg": 0.10872,
+  "gain_fixed_outer": 0.9821788654578424,
+  "cases": {
+   "head-on": {
+    "r_adjacent": 0.9106716849069262,
+    "range_reset": 1.191043804527274,
+    "range_fixed": 1.1779760877548278
+   },
+   "tilt 10 deg": {
+    "r_adjacent": 2.1524211306633398e-05,
+    "range_reset": 1.7839114417828195,
+    "range_fixed": 1.773412700757855
+   },
+   "tilt 30 deg": {
+    "r_adjacent": 3.255601428304573e-50,
+    "range_reset": 1.786294763086179,
+    "range_fixed": 1.7799046125527234
+   }
+  }
+ },
+ "0.45": {
+  "span_deg": 0.20385,
+  "gain_fixed_outer": 0.9385057062830056,
+  "cases": {
+   "head-on": {
+    "r_adjacent": 0.7196667630650551,
+    "range_reset": 1.4082560984572028,
+    "range_fixed": 1.3792672921477107
+   },
+   "tilt 10 deg": {
+    "r_adjacent": 3.911311028169946e-17,
+    "range_reset": 1.7837860919422115,
+    "range_fixed": 1.7534625080412787
+   },
+   "tilt 30 deg": {
+    "r_adjacent": 1.0494679236586e-174,
+    "range_reset": 1.7789043122398276,
+    "range_fixed": 1.748417978906155
+   }
+  }
+ },
+ "0.6": {
+  "span_deg": 0.2718,
+  "gain_fixed_outer": 0.8928696675149707,
+  "cases": {
+   "head-on": {
+    "r_adjacent": 0.5572004508802205,
+    "range_reset": 1.5223889911099038,
+    "range_fixed": 1.4620004616780808
+   },
+   "tilt 10 deg": {
+    "r_adjacent": 6.77322173495397e-30,
+    "range_reset": 1.7874248158570645,
+    "range_fixed": 1.7314235500955988
+   },
+   "tilt 30 deg": {
+    "r_adjacent": 5.05760828178673e-310,
+    "range_reset": 1.7819069009392212,
+    "range_fixed": 1.7292349472986264
+   }
+  }
+ },
+ "0.66": {
+  "span_deg": 0.29897999999999997,
+  "gain_fixed_outer": 0.8716260368461918,
+  "cases": {
+   "head-on": {
+    "r_adjacent": 0.49280359302716814,
+    "range_reset": 1.552857456524849,
+    "range_fixed": 1.490212805554904
+   },
+   "tilt 10 deg": {
+    "r_adjacent": 5.072970127302335e-36,
+    "range_reset": 1.786294763086179,
+    "range_fixed": 1.7179711607570494
+   },
+   "tilt 30 deg": {
+    "r_adjacent": 0.0,
+    "range_reset": 1.7796544847542126,
+    "range_fixed": 1.7179711607570494
+   }
+  }
+ },
+ "0.9": {
+  "span_deg": 0.4077,
+  "gain_fixed_outer": 0.7724891532778798,
+  "cases": {
+   "head-on": {
+    "r_adjacent": 0.2682413852155979,
+    "range_reset": 1.6592417539233402,
+    "range_fixed": 1.5481724539015744
+   },
+   "tilt 10 deg": {
+    "r_adjacent": 2.3403963385741613e-66,
+    "range_reset": 1.786294763086179,
+    "range_fixed": 1.6646137457936152
+   },
+   "tilt 30 deg": {
+    "r_adjacent": 0.0,
+    "range_reset": 1.7796544847542126,
+    "range_fixed": 1.6599414641606751
+   }
+  }
+ },
+ "single_chirp_range": 1.0668831080589123
+}

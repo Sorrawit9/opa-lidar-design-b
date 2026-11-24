@@ -22,7 +22,7 @@ C = 299792458.0
 REF_DB = -3.5
 R_HEAD, R_TILT = 1.67, 1.79
 spec = {}
-for f in sorted(glob.glob(os.path.join("pdk", "gc_spectra", "*.txt"))):
+for f in sorted(glob.glob(os.path.join("..", "pdk", "gc_spectra", "*.txt"))):
     d = np.loadtxt(f)
     lam = C / d[:, 0] * 1e9
     T = d[:, 3] ** 2
@@ -99,4 +99,4 @@ for k, (lam, T) in spec.items():
     ax[1].plot(rows_deg, R_HEAD * range_factor(lam, T, pk + np.linspace(-span / 2, span / 2, NROW)), lw=2 if k == "t220_w0" else 1)
 ax[1].set_xlabel("vertical row (deg from band centre)"); ax[1].set_ylabel("dark head-on range, 90 % detection (m)")
 ax[1].set_title("band centred on each chip's GC peak"); ax[1].grid(alpha=0.3)
-fig.tight_layout(); fig.savefig("gc_band.png", dpi=100)
+fig.tight_layout(); fig.savefig("../figures/gc_band.png", dpi=100)

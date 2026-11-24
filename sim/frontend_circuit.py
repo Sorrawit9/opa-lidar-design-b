@@ -43,7 +43,7 @@ def mag(blocks, out, inp, lam_nm):
 LAMS = np.linspace(1520, 1590, 71)
 res = {"ybranch": {}, "bdc": {}}
 print("Y-branch (per stage): insertion loss and reflection at 1525/1555/1585 nm")
-for f in sorted(glob.glob(os.path.join("pdk", "sparams", "Ybranch*.sparam"))):
+for f in sorted(glob.glob(os.path.join("..", "pdk", "sparams", "Ybranch*.sparam"))):
     b = read_sparam(f); tag = re.search(r"Thickness =(\d+) width=(\d+)", f).groups()
     t = mag(b, 2, 1, LAMS) ** 2 + mag(b, 3, 1, LAMS) ** 2
     r = mag(b, 1, 1, LAMS) ** 2
@@ -52,7 +52,7 @@ for f in sorted(glob.glob(os.path.join("pdk", "sparams", "Ybranch*.sparam"))):
     print(f"  t{tag[0]} w{tag[1]}: IL {il[5]:.2f}/{il[35]:.2f}/{il[65]:.2f} dB  refl {10*np.log10(r[5]):.1f}/{10*np.log10(r[35]):.1f}/{10*np.log10(r[65]):.1f} dB  -> 6-stage tree {6*il.min():.2f}..{6*il.max():.2f} dB")
 
 print("\nbdc (TX/RX coupler and mixer): split ratio a = cross/(cross+through)")
-for f in sorted(glob.glob(os.path.join("pdk", "sparams", "bdc*.sparam"))):
+for f in sorted(glob.glob(os.path.join("..", "pdk", "sparams", "bdc*.sparam"))):
     b = read_sparam(f); tag = re.search(r"Thickness =(\d+) width=(\d+)", f).groups()
     # find the two output ports for input port 1 (largest transmissions)
     outs = sorted([(mag(b, o, 1, 1555.0), o) for o in (2, 3, 4)], reverse=True)[:2]
@@ -93,4 +93,4 @@ ax[2].plot(LAMS, pen, "tab:red", lw=2, label="worst corner"); ax[2].plot(LAMS, p
 ax[2].set_title("SNR vs budget assumptions"); ax[2].set_ylabel("dB"); ax[2].legend()
 for a in ax:
     a.set_xlabel("wavelength (nm)"); a.grid(alpha=0.3)
-fig.tight_layout(); fig.savefig("frontend_circuit.png", dpi=100)
+fig.tight_layout(); fig.savefig("../figures/frontend_circuit.png", dpi=100)

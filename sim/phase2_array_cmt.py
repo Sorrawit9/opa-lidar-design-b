@@ -109,4 +109,4 @@ for j, (L, c) in enumerate(((500.0, "tab:green"), (1000.0, "tab:purple"))):
     axs[1].bar(x + (j - 0.5) * 0.4, [100 * min(res[f"L{int(L)} {n}"][k]["main_rel"] for k in ("0", "10", "20")) for n in names], 0.4, color=c, label=f"emitter {int(L)} µm")
 axs[1].set_xticks(x); axs[1].set_xticklabels(names, rotation=25, ha="right", fontsize=8.5); axs[1].axhline(90, color="gray", ls=":")
 axs[1].set_ylabel("main-lobe power vs no coupling (%, worst of 0/10/20°)"); axs[1].set_title("Which width pattern survives coupling"); axs[1].legend(fontsize=9)
-fig.tight_layout(); fig.savefig("phase2_array_cmt.png", dpi=105)
+fig.tight_layout(); fig.savefig("../figures/phase2_array_cmt.png", dpi=105)

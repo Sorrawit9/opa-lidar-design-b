@@ -110,4 +110,4 @@ for ph, lab, cl in ((ph1, "peak-only calibration", "tab:red"), (ph2, "side-lobe-
     I = np.abs(Gu @ np.exp(1j * ph)) ** 2; ax.plot(psi, 10 * np.log10(I / (np.abs(gt).sum() ** 2)), cl, label=lab)
 ax.axvspan(-25, 25, color="gray", alpha=0.07); ax.set_xlim(-37, 37); ax.set_ylim(-35, 1); ax.grid(alpha=0.3); ax.legend()
 ax.set_xlabel("lateral angle (deg)"); ax.set_ylabel("dB vs best peak"); ax.set_title("Steering 20°, 1 mm coupled array: mirror lobe at −20° and the fix")
-fig.tight_layout(); fig.savefig("phase4b_sidelobe.png", dpi=105)
+fig.tight_layout(); fig.savefig("../figures/phase4b_sidelobe.png", dpi=105)

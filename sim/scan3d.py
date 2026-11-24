@@ -143,4 +143,4 @@ m2 = ax[2].imshow(np.where(np.abs(err) > 2 * BIN, err, np.nan), origin="lower", 
 ax[2].set_title("range error > 30 cm (wrong surface)"); ax[2].set_xlabel("lateral (deg)"); fig.colorbar(m2, ax=ax[2], label="measured − true (m)")
 s = stats
 fig.suptitle(f"Full-beam room scan: {s['detected_correct']} correct, {s['missed']} missed, {s['wrong_range']} wrong range of {s['truth_hits']} hits; {s['ghost_in_empty']} ghosts in empty directions")
-fig.tight_layout(); fig.savefig("scan3d.png", dpi=100)
+fig.tight_layout(); fig.savefig("../figures/scan3d.png", dpi=100)

@@ -96,7 +96,7 @@ lat = np.arange(-20, 20.01, 1.1); ver = np.arange(-4, 4.01, 0.1)
 LOOK_OFF = np.array([-0.15, -0.05, 0.05, 0.15])
 # coupler band: rows centred on the chip's GC peak; nominal corner range factor vs row (SNR ~ factor^2)
 gcb = json.load(open("gc_band.json"))
-lam_gc, T_gc = np.loadtxt(os.path.join("pdk", "gc_spectra", "GC_TE1550_thickness=220 deltaw=0.txt"))[:, [0, 3]].T
+lam_gc, T_gc = np.loadtxt(os.path.join("..", "pdk", "gc_spectra", "GC_TE1550_thickness=220 deltaw=0.txt"))[:, [0, 3]].T
 lam_gc = 299792458.0 / lam_gc * 1e9; o = np.argsort(lam_gc); lam_gc, T_gc = lam_gc[o], T_gc[o] ** 2
 pk_gc = lam_gc[np.argmax(T_gc)]
 def gc_snr(th_deg):
@@ -165,4 +165,4 @@ m2 = ax[2].imshow(np.where(np.abs(err) > 2 * BIN, err, np.nan), origin="lower", 
 ax[2].set_title("range error > 30 cm (wrong surface)"); ax[2].set_xlabel("lateral (deg)"); fig.colorbar(m2, ax=ax[2], label="measured − true (m)")
 s = stats
 fig.suptitle(f"Full-beam room scan: {s['detected_correct']} correct, {s['missed']} missed, {s['wrong_range']} wrong range of {s['truth_hits']} hits; {s['ghost_in_empty']} ghosts in empty directions")
-fig.tight_layout(); fig.savefig("scan3d_final.png", dpi=100)
+fig.tight_layout(); fig.savefig("../figures/scan3d_final.png", dpi=100)

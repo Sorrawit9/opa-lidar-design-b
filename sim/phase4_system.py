@@ -19,10 +19,9 @@ from scipy.special import gammainc
 
 LAM, K0 = 1.55, 2 * np.pi / 1.55
 NOX, TH0 = 1.444, np.radians(10.0)
-import os
-N, PITCH, L, W0 = 64, 1.1, float(os.environ.get("EMIT_L", "300")), 0.50     # final: 300 um emitters
+N, PITCH, L, W0 = 64, 1.1, 500.0, 0.50     # final: 500 um emitters (same range as 1 mm, no mirror lobe)
 K_LOOKS = 4                                 # speckle looks per point (4 chirps at slightly different wavelength)
-DEC500 = 8.52                                # corrected: supermode solver + FDTD (kappa_supermode.py, fdtd_kappa.py)
+DEC500 = np.log(0.0249 / 0.00173) / 0.4
 NEFF = {0.45: 2.3546, 0.475: 2.3988, 0.50: 2.4589, 0.525: 2.4875, 0.55: 2.5156}
 WS = np.array(sorted(NEFF)); NS = np.array([NEFF[w] for w in WS])
 neff = lambda w: np.interp(w, WS, NS)
@@ -45,7 +44,7 @@ X = np.array([[1.0 if i == j else xt[abs(i - j)] for j in range(N)] for i in ran
 
 def chip(seed):
     r = np.random.default_rng(seed)
-    wa = W0 + r.normal(0, float(os.environ.get("SIGW_NM", "1")) * 1e-3, N)
+    wa = W0 + r.normal(0, 0.001, N)
     beta = K0 * neff(wa)
     al = np.log(10) / L
     M = np.diag(beta - 0.5j * al).astype(complex)
@@ -53,7 +52,7 @@ def chip(seed):
         for i in range(N - s):
             g = s * PITCH - (wa[i] + wa[i + s]) / 2
             rr = 0.5 * (gam(wa[i]) + gam(wa[i + s])) / gam(0.5)
-            M[i, i + s] = M[i + s, i] = 0.00132 * np.exp(-DEC500 * rr * g + DEC500 * 0.6)
+            M[i, i + s] = M[i + s, i] = 0.0249 * np.exp(-DEC500 * rr * g + DEC500 * 0.6)
     ev, V = np.linalg.eig(M)
     return dict(ev=ev, V=V, G=np.linalg.inv(V), Kg=np.full(N, K0 * neff(W0)), al=al,
                 phi_fab=r.uniform(0, 2 * np.pi, N), ppi=P_PI * r.normal(1, 0.05, N))
@@ -204,7 +203,7 @@ for rho in (0.1, 0.3, 0.5):
     res[f"range_pd90_rho{int(rho*100)}"] = float(Rs[np.array(pd) >= 0.9].max()) if np.any(np.array(pd) >= 0.9) else 0.0
     res[f"range_pd50_rho{int(rho*100)}"] = float(Rs[np.array(pd) >= 0.5].max()) if np.any(np.array(pd) >= 0.5) else 0.0
 print({k: v for k, v in res.items() if k.startswith("range") or k == "scan"}, flush=True)
-json.dump(res, open(f"phase4_system_k2_L{int(L)}_s{os.environ.get('SIGW_NM', '1')}.json", "w"), indent=1, default=float)
+json.dump(res, open("phase4_system.json", "w"), indent=1, default=float)
 
 # ---- figure ----
 import matplotlib
@@ -216,7 +215,7 @@ for st, c in ((0.0, "k"), (10.0, "tab:blue"), (20.0, "tab:red")):
     pat = beams[st][0]; ax.plot(np.degrees(np.arcsin(u)), 10 * np.log10(pat / pat.max() + 1e-9), c, label=f"steer {st:g}°")
 ax.axvspan(-90, -20, color="gray", alpha=0.08); ax.axvspan(20, 90, color="gray", alpha=0.08)
 ax.set_xlim(-60, 60); ax.set_ylim(-35, 1); ax.set_xlabel("lateral angle (deg)"); ax.set_ylabel("dB"); ax.grid(alpha=0.3); ax.legend(fontsize=9)
-ax.set_title(f"(a) Calibrated 64-ch beams (weakly coupled array, 1 nm width noise)\nFWHM ≈ {res['beam_0']['fwhm_deg']:.1f}°, no grating lobe")
+ax.set_title(f"(a) Calibrated 64-ch beams (coupled array, real chip model)\nFWHM ≈ {res['beam_0']['fwhm_deg']:.1f}°, no grating lobe")
 ax = fig.add_subplot(2, 3, 2)
 for st, c in (("0", "k"), ("15", "tab:blue")):
     ax.plot(range(1, 6), 100 * np.array(conv[st]["mean"]), "o-", color=c, label=f"steer {st}° mean")
@@ -246,9 +245,9 @@ ax.set_title(f"(e) Range image {len(ver)}×{len(lat)} points, frame {res['scan']
 ax = fig.add_subplot(2, 3, 6); ax.axis("off")
 rows = [["item", "value"],
         ["channels / pitch / emitter", f"{N} / {PITCH} µm / {L:.0f} µm"],
-        ["beam (lateral × vertical)", f"{res['beam_0']['fwhm_deg']:.1f}° × ~{np.degrees(LAM / (L * np.cos(TH0))):.2f}°"],
+        ["beam (lateral × vertical)", f"{res['beam_0']['fwhm_deg']:.1f}° × ~0.2°"],
         ["field of view", "±20° (no grating lobe) × ~8°"],
-        ["P_π / total heater power", f"~16.6 mW as laid out / ~{N*16.6/1000:.1f} W avg"],
+        ["P_π / total heater power", f"{P_PI:.0f} mW / ~{N*P_PI/1000:.1f} W avg"],
         ["calibration", f"{conv['0']['mean'][1]*100:.0f} % after 2 rounds ({2*N*12} meas.)"],
         ["array efficiency (calibrated)", f"{ETA*100:.0f} % of ideal"],
         ["laser / looks per point", "100 mW (EDFA) / 4"],
@@ -256,5 +255,5 @@ rows = [["item", "value"],
         ["frame", f"{len(ver)}×{len(lat)} pts, {res['scan']['frame_time_s']:.2f} s"]]
 tb = ax.table(cellText=rows, loc="center", cellLoc="left"); tb.scale(1, 1.7); tb.set_fontsize(9.5)
 ax.set_title("(f) Design B summary")
-fig.tight_layout(); fig.savefig(f"phase4_system_k2_L{int(L)}_s{os.environ.get('SIGW_NM', '1')}.png", dpi=100)
+fig.tight_layout(); fig.savefig("../figures/phase4_system.png", dpi=100)
 print("done")

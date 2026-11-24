@@ -158,4 +158,4 @@ for a in ax:
     a.set_xlabel("wavelength (nm) = vertical row"); a.grid(alpha=0.3)
 ax[0].legend(fontsize=8); ax[0].set_ylim(0, 105)
 fig.suptitle(f"Calibration over the wavelength sweep: channel length spread {dL.max():.0f} µm → up to 1.2 rad/nm (8 chips, steer 0/10/20°)")
-fig.tight_layout(); fig.savefig("cal_sweep.png", dpi=100)
+fig.tight_layout(); fig.savefig("../figures/cal_sweep.png", dpi=100)

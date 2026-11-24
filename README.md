@@ -23,18 +23,29 @@ steering in the vertical axis. Designed for the SiEPIC EBeam process (passive Si
 
 ![System simulation](figures/phase4_system_final.png)
 
-## Layout
+## Folders
 
-| path | what |
+```
+docs/      SPEC.md (requirements + every design decision), BOARD.md (control board)
+layout/    KLayout script, final GDS, DRC and pin checks
+sim/       simulation scripts and their .json results
+figures/   plots and layout renders (scripts write their .png here)
+pdk/       the subset of the SiEPIC EBeam PDK used here (MIT, see pdk/LICENSE_SiEPIC_EBeam_PDK.md)
+```
+
+## Layout (`layout/`)
+
+| file | what |
 |---|---|
-| `opa64_layout.py` | KLayout script that draws the chip: `klayout_app -zz -r opa64_layout.py` → `opa64.gds` |
+| `opa64_layout.py` | draws the chip: `klayout_app -zz -r layout/opa64_layout.py` → `layout/opa64.gds` + renders in `figures/` |
 | `opa64.gds` | final layout (PDK DRC 0, pin check 268/268) |
 | `pin_check.py`, `ebeam_drc_batch.drc` | pin / net and DRC checks |
-| `pdk/` | the subset of the SiEPIC EBeam PDK used here (MIT, see `pdk/LICENSE_SiEPIC_EBeam_PDK.md`) |
+| `zoom_render.py` | close-up renders of the GDS |
 
-## Simulations
+## Simulations (`sim/`)
 
-Each script writes a `.json` with its results (and usually a `.png`); run them from this folder.
+Run each script from inside `sim/` (`cd sim; python link_budget.py`): it reads and writes its `.json`
+there, reads PDK data from `../pdk`, and saves its plot to `../figures`.
 The order follows the design phases in [`docs/SPEC.md`](docs/SPEC.md).
 
 | step | scripts |

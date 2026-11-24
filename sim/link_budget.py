@@ -143,7 +143,7 @@ for name, rows in res["sweeps"].items():
     ax.plot(np.arange(len(rows)) + 0.08 * k, rows[:, 1] / base_r, "o-", label=labels[name]); k += 1
 ax.set_yscale("log"); ax.set_xlabel("sweep step (see json for values)"); ax.set_ylabel("max range ÷ design B")
 ax.set_title("(c) What each knob buys (ρ = 10 %)"); ax.legend(fontsize=8); ax.grid(alpha=0.3)
-fig.tight_layout(); fig.savefig("link_budget.png", dpi=105)
+fig.tight_layout(); fig.savefig("../figures/link_budget.png", dpi=105)
 
 print(json.dumps({k: v for k, v in res.items() if k in ("at_10m_rho10", "max_range_m", "scenarios", "fmcw")}, indent=1, default=float))
 for n, rows in res["sweeps"].items():

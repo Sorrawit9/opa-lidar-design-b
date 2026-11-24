@@ -164,4 +164,4 @@ ax[0].set_title(f"substrate top during the scan (avg heater power {res['P_avg_W'
 ax[1].hist(100 * E1[:, 0], 40, color="tab:red", alpha=0.7, label="look 1 (30 us after switching)"); ax[1].hist(100 * E2[:, 0], 40, color="tab:blue", alpha=0.6, label="mid-dwell")
 ax[1].set_xlabel("main-lobe power vs static calibration (%)"); ax[1].legend(fontsize=8); ax[1].set_title("scan-history phase error")
 ax[2].hist(E1[:, 1] * 1000, 40, color="tab:red", alpha=0.7); ax[2].set_xlabel("pointing error (millidegrees)"); ax[2].set_title("lateral pointing error from substrate tilt")
-fig.tight_layout(); fig.savefig(f"thermal_chip_{SCHED}.png", dpi=100)
+fig.tight_layout(); fig.savefig(f"../figures/thermal_chip_{SCHED}.png", dpi=100)

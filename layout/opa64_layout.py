@@ -19,7 +19,7 @@ import os
 import pya
 
 HERE = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else os.getcwd()
-PDK = os.path.join(HERE, "pdk")      # subset of SiEPIC EBeam PDK 0.4.53 (cells + layer file), see pdk/README.md
+PDK = os.path.join(HERE, "..", "pdk")      # subset of SiEPIC EBeam PDK 0.4.53 (cells + layer file), see pdk/README.md
 LYP = os.path.join(PDK, "EBeam.lyp")
 
 N = 64
@@ -287,7 +287,7 @@ print(f"x: front end ..{X1R:.0f}, tree ..{X_TE:.0f}, heaters {X_HE0 - HL:.0f}..{
 def shot(name, box, w, h):
     lv = pya.LayoutView(); lv.load_layout(out, True); lv.load_layer_props(LYP); lv.max_hier()
     lv.set_config("background-color", "#ffffff"); lv.set_config("grid-visible", "false"); lv.set_config("text-visible", "false")
-    lv.zoom_box(box); lv.save_image(os.path.join(HERE, name), w, h)
+    lv.zoom_box(box); lv.save_image(os.path.join(HERE, "..", "figures", name), w, h)
 
 
 shot("opa64_full.png", pya.DBox(-20, -20, DIE_W + 20, DIE_H + 20), 2000, 900)

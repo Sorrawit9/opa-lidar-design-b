@@ -139,4 +139,4 @@ for ax, on in zip(axs, OBJ):
     ax.axhline(90, color="gray", ls=":"); ax.set_title(f"{on}, ρ 10 %"); ax.set_xlabel("range (m)"); ax.grid(alpha=0.3)
 axs[0].set_ylabel("detected in one frame (%)"); axs[0].legend(title="row × column step (frame time)", fontsize=8)
 fig.suptitle(f"Small dark objects vs scan grid (solid: speckle decorrelates between looks, dashed: identical speckle); beam {FWHM_H}° × {FWHM_V:.2f}°")
-fig.tight_layout(); fig.savefig("scan_rows.png", dpi=100)
+fig.tight_layout(); fig.savefig("../figures/scan_rows.png", dpi=100)

@@ -18,10 +18,14 @@ steering in the vertical axis. Designed for the SiEPIC EBeam process (passive Si
 | vertical steering | wavelength, −0.15°/nm, ~8° |
 | heaters | TiW, 10 µm pitch, deep-trench isolation, P_π ≈ 16.6 mW, ~1 W total |
 | laser | external tunable + EDFA, 100 mW into the chip |
-| range at 90 % detection | 1.8 m (ρ 10 %, dark), 4.1 m (ρ 50 %, light) |
+| range at 90 % detection | dark (ρ 10 %): 1.8 m tilted / 1.55 m head-on; light (ρ 50 %): ~4 m |
+| frame | 37 × 84 points (4 looks each), 0.45 s |
 | die | 2.52 × 1.86 mm, 66 pads |
 
 ![System simulation](figures/phase4_system_final.png)
+
+The figure above is the phase-4 system run (its room scan uses the earlier 17 × 37, 0.31 s grid);
+the final scan schedule and its room scan are in `figures/scan3d_final.png` and `docs/SPEC.md`.
 
 ## Folders
 

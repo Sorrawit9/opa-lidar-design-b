@@ -6,20 +6,22 @@ The design is split into two targets that share one architecture.
 
 ## Step B: EBeam (passive Si + TiW heaters), external laser and photodiodes
 
-| item | target |
-|---|---|
-| use case | indoor robot (vacuum-class) obstacle LiDAR |
-| range | 0.2–3 m on dark targets (ρ 10 %), up to ~6 m on light targets (ρ 50 %); final design reaches 1.8 / 4.1 m at 90 % detection |
-| lateral field of view | ±20°, no grating lobe inside it |
-| lateral beam | ~1.1° (64 ch, pitch ≈ 1.1 µm, alternating widths) |
-| vertical steering | by wavelength, −0.15°/nm, ~8° inside the coupler band |
-| vertical beam | ~0.3° (300 µm emitters, final) |
-| points / frame | 37 lateral × 28 vertical (0.3° rows), 0.52 s per frame at 500 µs per point |
-| laser | 20 mW external tunable, linewidth ≤ 2 MHz, chirp 1 GHz (15 cm range resolution) |
-| receive | same OPA (monostatic), 2×2 TX/RX coupler, 10–30 % LO tap, off-chip balanced PD |
-| phase shifters | TiW heaters with deep-trench isolation, goal ≤ 1 W total |
-| electrical | 64 heaters + GND, one pad each, multi-block die |
-| board ADC | ≥ 5 MS/s (beat ≤ 1.3 MHz at 20 m) |
+The first column is the target set on 2026-11-12; the second is what the final design reaches (sections below, re-checked 2026-11-24).
+
+| item | target | final design |
+|---|---|---|
+| use case | indoor robot (vacuum-class) obstacle LiDAR | same |
+| range, 90 % detection | 0.2–3 m on dark targets (ρ 10 %), up to ~6 m on light targets (ρ 50 %) | dark: 1.79 m tilted / 1.55 m head-on (central rows; edge rows × 0.73–0.86); light: ~4.0 m |
+| lateral field of view | ±20°, no grating lobe inside it | ±20°, no grating lobe down to 1517 nm (pitch limit 1.13 µm) |
+| lateral beam | ~1.1° (64 ch, pitch ≈ 1.1 µm) | 1.1° FWHM; **uniform 0.50 µm emitters** (alternating widths dropped, see the coupling check) |
+| vertical steering | by wavelength, −0.15°/nm, ~8° inside the coupler band | −0.151°/nm, 84 steps of 0.66 nm (8.4°), band centred on each chip's GC peak |
+| vertical beam | ~0.3° | 0.28° (300 µm emitters, period 691 nm, teeth ±25 nm per side) |
+| points / frame | 37 lateral × 28 vertical | 37 lateral × 84 steps (0.1°, each output point = 4 looks), 145 µs per point, **0.45 s per frame** (sliding-window schedule) |
+| laser | tunable, linewidth ≤ 2 MHz, chirp 1 GHz (15 cm range resolution) | **100 mW into the chip** (tunable laser + EDFA), RIN ≤ −145 dB/Hz, fast-switching (SG-DBR class) for 0.45 s |
+| receive | same OPA (monostatic), 2×2 TX/RX coupler, LO tap, off-chip balanced PD | LO tap **~5 %** (0.2 µm gap), auto-balanced receiver (≥ 30 dB rejection) |
+| phase shifters | TiW heaters with deep-trench isolation, goal ≤ 1 W total | P_π ≈ 16.6 mW (trench covers 61 % of the heater); **1.04 W average**, slightly over the goal; TEC pumps ~1.05 W |
+| electrical | 64 heaters + GND, one pad each | die 2.52 × 1.86 mm, 66 pads (two staggered rows, 80 µm pitch) |
+| board ADC | ≥ 5 MS/s (beat ≤ 1.3 MHz at 20 m) | ≥ 5 MS/s, 12 bit after a 4th-order 5 kHz high-pass |
 
 ## Step C: virtual stage 3–4 (Ge PD, TIA, InP laser; open tools)
 
@@ -225,3 +227,38 @@ Sliding-window schedule (rows every 0.1°, each point = 4 looks with their own v
 - Calibration holds each pattern still, so all static coupling is calibrated out. During the scan the substrate (time constant ~ms) carries the history of recent patterns: 30 µs after each switch the beam keeps **99.5 % of the calibrated peak on average (worst 94 %)**, pointing error 0.046° rms (max 0.17°, 15 % of the beam width); mid-dwell 99.7 % / 0.039° rms. Old 580 µs timing: similar (99.4 %, 0.05°).
 - No compensation needed. If wanted: a feed-forward correction from the measured slow thermal response, or calibration taken while scanning.
 - Not modelled: trenches (local only), package/TEC dynamics, ambient changes (TEC loop).
+
+## Re-check (2026-11-24)
+
+An independent pass over the final design: re-run, layout check, hand calculations, documents.
+
+### Reproduction
+- From a clean copy of the repository, 18 scripts were re-run in order (phase 2 modes and arrays, supermode coupling, heater 2D model, link budget, phase-4 system, side lobes, calibration sweeps, receiver Monte Carlo, scan grid, look spacing, front end, GC band, final room scan). Every JSON result matches the committed one exactly (worst relative difference 0); `phase4_system_k2.py` reproduces `phase4_system_final.json`.
+- `thermal_chip.py` was started too but stopped at the 30-minute limit after its first of two frames (its steady result, 5.31 K/W, matches the original log); its scan numbers were not compared.
+- Not re-run: the FDTD scripts (`fdtd_kappa.py`, `fdtd_emitter.py`; FDTDX is not installed on this machine). Their results stand on the original runs plus the independent supermode check for κ.
+
+### Layout (`layout/opa64.gds`)
+- SiEPIC EBeam DRC deck (13 rules): 0 violations. Pin check: 136 instances, 268/268 pins connected, 0 errors.
+- Geometry read back from the GDS: die 2524 × 1856 µm; 64 emitters at 1.100 µm pitch, width alternating 0.45/0.55 µm along the guide (teeth ±25 nm per side, as the FDTD), period 0.691 µm over 300 µm; 64 M1 heaters 300 × 4 µm; 65 deep-trench bars 184 µm long (61 % of the heater); 66 pad openings 40 µm.
+
+### Hand checks
+| quantity | hand calculation | design value |
+|---|---|---|
+| lateral FWHM, 64 × 1.1 µm | 1.12° | 1.1° |
+| vertical FWHM, L90 265 µm truncated at 300 µm | 0.28° | 0.28° |
+| no grating lobe at ±20° | pitch limit 1.130 µm at 1517 nm, 1.155 µm at 1550 nm | 1.1 µm (2.7 % margin at the band edge) |
+| vertical steering, n_g 4.2, n_eff 2.42 | −0.151°/nm | −0.151°/nm |
+| coupling decay vs gap | evanescent γ = 7.97 /µm | fit 8.52 /µm; Lc 39 µm at 0.2 µm gap (typical SOI coupler) |
+| FMCW | 15 cm bin, 115 µs chirp, 1.16 MHz at 20 m, 11.6 kHz at 0.2 m | same |
+| weakest-target beat current | ~12 nA (ρ 10 %, 1.8 m, 1 mW LO) | 7.5 nA |
+
+### New: local heater settling (`heater_settle.py`)
+`thermal_chip.py` resolves the substrate but not the local heater response (10–90 % in 2.5–32 µs; 88.7 % of the step at 30 µs). Applying the 2D step response to the real scan order: main lobe **91 % of settled at the chirp start (worst 88 %), 99.9 % at mid-chirp, 99.1 % averaged over the 115 µs chirp (worst 98.8 %)**. The 30 µs settle in the schedule is adequate; the residual phase drift during the chirp is far below one 8.7 kHz range bin.
+
+### Documents corrected
+- The Step B table at the top still showed the first targets (20 mW laser, 10–30 % LO tap, alternating widths, 0.52 s frame); it now has a second column with the final design.
+- README range row and the slide deck's room-scan caption updated to the final schedule (37 × 84 points, 0.45 s).
+
+### Open after the re-check
+- `fdtd_emitter.py` ran on a 20 nm grid with 25 nm teeth (1.25 cells, sub-cell averaging). The grating strength (L90 265 µm), the 0.285 up fraction and the 691 nm period rest on that one resolution: re-run at 10 nm (or 5 nm) when FDTDX is available. The up fraction counts on transmit and receive, so the range scales about linearly with it.
+- Average heater power 1.04 W is 4 % over the ≤ 1 W goal (accepted; the TEC is sized for it).

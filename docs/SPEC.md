@@ -253,7 +253,7 @@ An independent pass over the final design: re-run, layout check, hand calculatio
 | weakest-target beat current | ~12 nA (ρ 10 %, 1.8 m, 1 mW LO) | 7.5 nA |
 
 ### New: local heater settling (`heater_settle.py`)
-`thermal_chip.py` resolves the substrate but not the local heater response (10–90 % in 2.5–32 µs; 88.7 % of the step at 30 µs). Applying the 2D step response to the real scan order: main lobe **91 % of settled at the chirp start (worst 88 %), 99.9 % at mid-chirp, 99.1 % averaged over the 115 µs chirp (worst 98.8 %)**. The 30 µs settle in the schedule is adequate; the residual phase drift during the chirp is far below one 8.7 kHz range bin.
+`thermal_chip.py` resolves the substrate but not the local heater response (10–90 % in 2.5–32 µs; 88.7 % of the step at 30 µs). Applying the 2D step response to the real scan order: main lobe **91 % of settled at the chirp start (worst 88 %), 99.9 % at mid-chirp, 99.1 % averaged over the 115 µs chirp (worst 98.8 %)**. The 30 µs settle in the schedule is adequate; the residual phase drift during the chirp is far below one 8.7 kHz range bin. This agrees with design C's driver study (C8), which found B's 30 µs optimistic for mrad-level settling of a full jump (86 µs without pre-emphasis): at the chirp start the phases are not settled to mrad, but the beam power lost over the chirp is ~1 %.
 
 ### Documents corrected
 - The Step B table at the top still showed the first targets (20 mW laser, 10–30 % LO tap, alternating widths, 0.52 s frame); it now has a second column with the final design.

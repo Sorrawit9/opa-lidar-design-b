@@ -235,7 +235,7 @@ An independent pass over the final design: re-run, layout check, hand calculatio
 ### Reproduction
 - From a clean copy of the repository, 18 scripts were re-run in order (phase 2 modes and arrays, supermode coupling, heater 2D model, link budget, phase-4 system, side lobes, calibration sweeps, receiver Monte Carlo, scan grid, look spacing, front end, GC band, final room scan). Every JSON result matches the committed one exactly (worst relative difference 0); `phase4_system_k2.py` reproduces `phase4_system_final.json`.
 - `thermal_chip.py` was started too but stopped at the 30-minute limit after its first of two frames (its steady result, 5.31 K/W, matches the original log); its scan numbers were not compared.
-- Not re-run: the FDTD scripts (`fdtd_kappa.py`, `fdtd_emitter.py`; FDTDX is not installed on this machine). Their results stand on the original runs plus the independent supermode check for κ.
+- Not re-run: the FDTD scripts (`fdtd_kappa.py`, `fdtd_emitter.py`; FDTDX lives in a separate venv, `Downloads/fdtdx-metalens/.venv`, and a 20 nm emitter run takes hours on CPU). Their results stand on the original runs plus the independent supermode check for κ.
 
 ### Layout (`layout/opa64.gds`)
 - SiEPIC EBeam DRC deck (13 rules): 0 violations. Pin check: 136 instances, 268/268 pins connected, 0 errors.
@@ -260,5 +260,5 @@ An independent pass over the final design: re-run, layout check, hand calculatio
 - README range row and the slide deck's room-scan caption updated to the final schedule (37 × 84 points, 0.45 s).
 
 ### Open after the re-check
-- `fdtd_emitter.py` ran on a 20 nm grid with 25 nm teeth (1.25 cells, sub-cell averaging). The grating strength (L90 265 µm), the 0.285 up fraction and the 691 nm period rest on that one resolution: re-run at 10 nm (or 5 nm) when FDTDX is available. The up fraction counts on transmit and receive, so the range scales about linearly with it.
+- `fdtd_emitter.py` ran on a 20 nm grid with 25 nm teeth (1.25 cells, sub-cell averaging). The grating strength (L90 265 µm), the 0.285 up fraction and the 691 nm period rest on that one resolution: re-run at 10 nm (about 8× the cells and 2× the steps of the 20 nm run; ~6 h per run on this CPU). The up fraction counts on transmit and receive, so the range scales about linearly with it.
 - Average heater power 1.04 W is 4 % over the ≤ 1 W goal (accepted; the TEC is sized for it).
